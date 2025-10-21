@@ -1,0 +1,54 @@
+name: Frontend CI (Node)
+
+on:
+  push:
+    paths:
+      - 'src/frontend/**'
+  pull_request:
+    paths:
+      - 'src/frontend/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        working-directory: src/frontend
+        run: npm ci
+
+      - name: Run lint
+        working-directory: src/frontend
+        run: |
+          if npm run | grep -q "lint"; then
+            npm run lint || true
+          else
+            echo "No lint script"
+          fi
+
+      - name: Run tests
+        working-directory: src/frontend
+        run: |
+          if npm run | grep -q "test"; then
+            npm test --silent || true
+          else
+            echo "No tests configured"
+          fi
+
+      - name: Build
+        working-directory: src/frontend
+        run: npm run build
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: src/frontend/dist

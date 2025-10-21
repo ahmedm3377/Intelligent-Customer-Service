@@ -1,0 +1,39 @@
+# --- Core Web Framework & ASGI Server ---
+fastapi[all]
+uvicorn[standard]
+
+# --- Database & ORM ---
+sqlalchemy # Core ORM library
+psycopg2-binary # PostgreSQL driver (binary version for easy installation)
+alembic # Database migrations (highly recommended for production)
+
+# --- Configuration, Validation, and Security ---
+pydantic>=2.0 # FastAPI's dependency for models and validation
+pydantic-settings # For BaseSettings config management (reading from .env)
+PyJWT # For handling JWT (JSON Web Tokens)
+passlib[bcrypt] # For secure password hashing
+argon2-cffi # Argon2 backend for passlib (preferred password hashing)
+bcrypt
+
+# --- AI & Orchestration Stack ---
+langchain-core
+langchain-community
+#langchain-anthropic # Assuming Qwen3-Omni is accessed via a provider like Tongyi/DashScope, or a LangChain community wrapper.
+# NOTE: If Qwen3-Omni-30B-A3B-Instruct is a custom or private model, 
+# you might need to install a specific SDK or wrapper library here.
+# Assuming Tongyi (AliCloud) for Qwen:
+# dashscope # Tongyi/Qwen SDK (Install this if using their API directly)
+
+langgraph # The core library for multi-agent workflows
+langsmith # Observability, debugging, and tracing for LangChain/LangGraph
+
+# --- Multimodal & Utilities (for the AI Pre-processor Node) ---
+# NOTE: You may need external cloud/API services for these, but this includes Python dependencies.
+python-dotenv # If not fully handled by Pydantic-Settings
+pillow # For basic image handling/processing
+# For Audio Transcription (e.g., if using OpenAI/Whisper locally or via API)
+# openai # Or a specific client library for the transcription service you choose
+
+# --- Development & Testing (Optional but Recommended) ---
+pytest # Testing framework
+httpx # For async API testing

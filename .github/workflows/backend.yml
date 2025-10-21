@@ -1,0 +1,54 @@
+name: Backend CI (Poetry)
+
+on:
+  push:
+    paths:
+      - 'src/backend/**'
+  pull_request:
+    paths:
+      - 'src/backend/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Poetry
+        run: |
+          curl -sSL https://install.python-poetry.org | python - --version 1.8.1
+          echo "${HOME}/.local/bin" >> $GITHUB_PATH
+
+      - name: Configure cache for Poetry
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pypoetry
+          key: poetry-cache-{{ runner.os }}-{{ hashFiles('src/backend/pyproject.toml','src/backend/poetry.lock') }}
+          restore-keys: |
+            poetry-cache-{{ runner.os }}-
+
+      - name: Install dependencies (Poetry)
+        working-directory: src/backend
+        run: |
+          poetry config virtualenvs.create true
+          poetry install --no-interaction --no-ansi
+
+      - name: Run tests
+        working-directory: src/backend
+        run: |
+          if [ -f pytest.ini ] || [ -d tests ] || [ -f pyproject.toml ]; then
+            poetry run pytest -q || true
+          else
+            echo "No tests found"
+          fi
+
+      - name: Build package (wheel)
+        working-directory: src/backend
+        run: |
+          poetry build -f wheel

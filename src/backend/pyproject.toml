@@ -1,0 +1,35 @@
+[tool.poetry]
+name = "intelligent-customer-service-backend"
+version = "0.1.0"
+description = "Backend API for Intelligent Customer Service (FastAPI)"
+authors = ["project-automation"]
+packages = [ { include = "app" } ]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "*"
+uvicorn = {extras = ["standard"], version = "*"}
+sqlalchemy = "*"
+psycopg2-binary = "*"
+alembic = "*"
+pydantic = ">=2.0"
+pydantic-settings = "*"
+PyJWT = "*"
+passlib = {extras = ["bcrypt"], version = "*"}
+argon2-cffi = "*"
+bcrypt = "*"
+langchain-core = "*"
+langchain-community = "*"
+langgraph = "*"
+langsmith = "*"
+python-dotenv = "*"
+pillow = "*"
+pytest = "*"
+httpx = "*"
+
+[tool.poetry.dev-dependencies]
+# Add dev deps here if needed
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

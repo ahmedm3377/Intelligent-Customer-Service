@@ -1,0 +1,449 @@
+{
+  "info": {
+    "name": "Manager API Collection",
+    "description": "Complete API collection for Manager endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "manager_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Manager",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/agent-register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "agent-register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Test\",\n  \"lastname\": \"Manager\",\n  \"email\": \"manager@test.com\",\n  \"password\": \"secret\",\n  \"specialization\": \"manager\",\n  \"isactive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Manager Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "pm.environment.set(\"manager_token\", response.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/manager-login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "manager-login"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"manager@test.com\",\n  \"password\": \"secret\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agent Management",
+      "item": [
+        {
+          "name": "Get All Agents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/agents?skip=0&limit=100&active_only=true",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "agents"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                },
+                {
+                  "key": "active_only",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Agent by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/agents/1",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "agents", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/agents",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "agents"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"Jane\",\n  \"lastname\": \"Smith\",\n  \"email\": \"jane.smith@company.com\",\n  \"password\": \"agent123\",\n  \"specialization\": \"Technical Support\",\n  \"isactive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Agent",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/agents/2",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "agents", "2"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"specialization\": \"Senior Technical Support\",\n  \"isactive\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Agent",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/agents/2",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "agents", "2"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ticket Management",
+      "item": [
+        {
+          "name": "Get All Tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/tickets?skip=0&limit=100&status_filter=Open",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "tickets"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                },
+                {
+                  "key": "status_filter",
+                  "value": "Open"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Escalated Tickets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/tickets/escalated?skip=0&limit=50",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "tickets", "escalated"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Assign Ticket to Agent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/tickets/1/assign/2",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "tickets", "1", "assign", "2"]
+            }
+          }
+        },
+        {
+          "name": "Review AI Responses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/ai-responses?ticket_id=1&skip=0&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "ai-responses"],
+              "query": [
+                {
+                  "key": "ticket_id",
+                  "value": "1"
+                },
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "System Configuration",
+      "item": [
+        {
+          "name": "Configure Tool",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/tools/configure",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "tools", "configure"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tool_name\": \"knowledge_base_search\",\n  \"config\": {\n    \"endpoint\": \"https://api.example.com/kb\",\n    \"api_key\": \"your_api_key_here\",\n    \"max_results\": 5\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Enable Tool",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/tools/enable",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "tools", "enable"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tool_name\": \"knowledge_base_search\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Disable Tool",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/tools/disable",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "tools", "disable"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tool_name\": \"knowledge_base_search\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Metrics & Reporting",
+      "item": [
+        {
+          "name": "Get Performance Metrics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/metrics?start_date=2025-10-01T00:00:00Z&end_date=2025-10-19T23:59:59Z",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "metrics"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2025-10-01T00:00:00Z"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2025-10-19T23:59:59Z"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Agent Performance",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{manager_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/manager/metrics/agent/2?start_date=2025-10-01T00:00:00Z&end_date=2025-10-19T23:59:59Z",
+              "host": ["{{base_url}}"],
+              "path": ["manager", "metrics", "agent", "2"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2025-10-01T00:00:00Z"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2025-10-19T23:59:59Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
