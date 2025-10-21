@@ -6,7 +6,8 @@ authors = ["project-automation"]
 packages = [ { include = "app" } ]
 
 [tool.poetry.dependencies]
-python = "^3.11"
+# Allow Python 3.10 and 3.11 (local env may be 3.10.11)
+python = ">=3.10,<4.0"
 fastapi = "*"
 uvicorn = {extras = ["standard"], version = "*"}
 sqlalchemy = "*"
@@ -27,7 +28,8 @@ pillow = "*"
 pytest = "*"
 httpx = "*"
 
-[tool.poetry.dev-dependencies]
+[tool.poetry.group.dev]
+[tool.poetry.group.dev.dependencies]
 # Add dev deps here if needed
 
 [build-system]
